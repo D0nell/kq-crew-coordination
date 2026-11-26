@@ -19,9 +19,9 @@ Status key: Done / In progress / Not started. FR numbers are from the SRS in the
 | 12 | Dispatcher login and roles | Security | FR-01, FR-02 | Not started (Sprint III) | - |
 | 13 | Kotlin crew app: roster view, readiness updates | Mobile app | FR-02, FR-09 | Not started (Sprint III) | - |
 | 14 | Live GPS capture and fleet map | Mobile app, Interface | FR-03, FR-10 | Not started (Sprint III) | - |
-| 15 | Automatic schedule generation, review and realignment | Automation | FR-06, FR-07, FR-08 | Not started (Sprint III) | - |
+| 15 | Automatic schedule generation, review and realignment | Automation | FR-06, FR-07, FR-08 | Done (FR-06, FR-07 implemented; FR-08 manual only) | `api/main.py` (`generate_schedule`, `list_proposals`, `approve_transit`, `replan_transit`); `docs/known_limitations.md` |
 | 16 | Deployment on AWS or Cloudflare | Deployment | - | Requirements identified | `docs/deployment_requirements.md` |
 
 ## Scope decision to validate with the supervisor
 
-For Sprint II the core workflow is a web dispatcher dashboard on FastAPI and PostgreSQL (FR-04, FR-05). The Kotlin crew app, GPS and fleet map, automatic scheduling and login move to Sprint III. Reason: the prediction-to-alert-to-dispatcher path is the heart of the system, and the mobile app and scheduler both depend on it.
+For Sprint II the core workflow is a web dispatcher dashboard on FastAPI and PostgreSQL (FR-04, FR-05). The Kotlin crew app, GPS and fleet map, login and automated re-planning of schedules move to Sprint III. Reason: the prediction-to-alert-to-dispatcher path is the heart of the system, and the mobile app and scheduler both depend on it. Scheduled dispatches (FR-06, FR-07) are Sprint II-complete; automated re-planning (FR-08) is not.

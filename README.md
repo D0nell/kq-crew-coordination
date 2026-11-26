@@ -148,6 +148,8 @@ uvicorn api.main:app --host 0.0.0.0 --port 8000
 ```
 
 The server binds to `0.0.0.0:8000` so the Android client and any LAN/desktop browser can reach it.
+
+**Deployment** — there is no deployed instance yet. Requirements are identified in `docs/deployment_requirements.md` (Sprint III): managed PostgreSQL, delivery of the model bundle `models/xgb_final_v1.pkl` (not in Git, excluded by `.gitignore`), secrets in the host environment, HTTPS and access control, a container image (`Dockerfile`: `python:3.12-slim`, `pip install -r requirements.txt`, `uvicorn api.main:app --host 0.0.0.0`), and CI/CD that runs `pytest` before deploying.
 Open:
 
 - Dashboard      → `http://localhost:8000/dashboard` (dispatcher desk)
@@ -169,6 +171,8 @@ throw-away database `kq_test` from the same PostgreSQL server (connection from `
 `.env`), seeds a small synthetic dataset, runs each test, then tears down. Every test documents
 itself as `TC-NN | what is being tested | expected result` and records the live `actual` result
 into `docs/test_log.md` via the `actual` fixture.
+
+A full run of the suite covers **113 checks across 87 test cases (TC-01 to TC-87)**.
 
 - `tests/conftest.py` — fixtures (`client`, `q`, `actual`) + the test-log writer (pytest hooks).
 - `tests/test_api.py` — the smoke/regression suite (login, transits, alerts, approvals).
